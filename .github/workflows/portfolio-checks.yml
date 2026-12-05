@@ -1,0 +1,57 @@
+name: Portfolio app checks
+
+on:
+  pull_request:
+    branches:
+      - portfolio-live
+      - main
+    paths:
+      - "mern-portfolio/**"
+      - ".github/workflows/portfolio-checks.yml"
+  push:
+    branches:
+      - improvements/portfolio-security-accessibility
+    paths:
+      - "mern-portfolio/**"
+      - ".github/workflows/portfolio-checks.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify ${{ matrix.app }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app:
+          - 01-shopflow
+          - 02-bookease
+          - 03-clientdesk
+          - 04-supportpilot
+          - 05-servicehub
+
+    defaults:
+      run:
+        working-directory: mern-portfolio/${{ matrix.app }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: mern-portfolio/${{ matrix.app }}/package-lock.json
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Run automated tests
+        run: npm test
+
+      - name: Build production frontend
+        run: npm run build
