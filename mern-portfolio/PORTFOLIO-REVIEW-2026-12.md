@@ -46,3 +46,12 @@ Run all five projects' `npm ci`, `npm test`, and `npm run build` commands; then 
 - Pinned the ClientDesk package and lockfile Node engine to `24.x` to match the configured Node 24 runtime and remove the automatic-major-upgrade warning source.
 - Vercel project repository metadata is not linked to GitHub, so the review branch does not auto-deploy. Changes remain isolated from the current live production deployment.
 - Full API integration tests and authenticated workspace-isolation smoke tests remain pending; no production records were modified.
+
+
+## SupportPilot Vercel production audit
+
+- Latest production deployment is marked READY. No production warning/error runtime logs were returned for the queried window.
+- Vercel production environment entries for `MONGODB_URI` and `JWT_SECRET` exist but have empty values. Until valid values are supplied, the MongoDB-backed ticket, user, and workspace API cannot be considered production-ready.
+- Pinned SupportPilot package and lockfile Node engine to `24.x` to match the configured runtime and avoid automatic major Node upgrades.
+- Git repository is not linked in the Vercel project metadata; this review branch does not automatically deploy. Current production deployment remains unchanged.
+- Automated ticket/auth integration tests and a browser smoke test remain pending.
