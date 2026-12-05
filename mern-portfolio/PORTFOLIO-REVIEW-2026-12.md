@@ -71,3 +71,11 @@ Run all five projects' `npm ci`, `npm test`, and `npm run build` commands; then 
 - Added `.github/workflows/portfolio-checks.yml` to run a separate Node 24 job for each of the five apps.
 - Each job runs `npm ci`, `npm test`, and `npm run build` on pushes to this review branch and pull requests targeting `portfolio-live` or `main`.
 - CI result must be reviewed before the pull request is marked ready or merged. Production deployment remains untouched.
+
+
+## MongoDB Atlas setup status — deferred by owner (2026-12-05)
+
+- The owner has chosen to defer creating/configuring a MongoDB Atlas account for now.
+- No Atlas cluster, database user, network access rule, connection URI, or database credential has been created or configured as part of this task.
+- Keep the five applications' existing demo/local-data behavior and current production deployments unchanged. Do not claim cloud database persistence or production API readiness based only on the frontend CI build.
+- Resume Atlas provisioning only when the owner asks to continue the database setup. Configure distinct databases and private Vercel environment variables per app; never commit secrets to Git.
