@@ -13,7 +13,7 @@ This review applies a small, low-risk security and accessibility hardening pass 
 ## Verification status
 
 - Source manifest in the supplied archive validated before edits.
-- JavaScript syntax checks passed for the modified ServiceHub server and test files, and for all five server entry modules.
+- JavaScript syntax checks passed for every `.js` source and test file across all five projects (`node --check`).
 - Full dependency installation, automated tests, and Vite production builds require `npm ci`; dependency installation could not complete in the current execution environment. These checks must be rerun in CI or a network-enabled development environment before merging/deploying.
 - Vercel production deployments have not been changed by this branch. The repository's hosting notes say Git pushes do not automatically deploy until the Vercel Git integration is connected.
 
