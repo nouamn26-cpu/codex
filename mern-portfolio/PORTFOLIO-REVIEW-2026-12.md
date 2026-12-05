@@ -37,3 +37,12 @@ Run all five projects' `npm ci`, `npm test`, and `npm run build` commands; then 
 - Pinned the BookEase package and lockfile Node engine to `24.x` to match the configured Node 24 runtime and prevent the auto-upgrade warning seen in its build logs.
 - The Vercel project has no Git repository configured in project metadata (`repo: null`); GitHub branch commits do not automatically deploy previews. The changes remain isolated in the review branch.
 - Automated integration tests have not yet been run against the production database. Keep production data and live deployment unchanged until the owner configures secrets and approves a test plan.
+
+
+## ClientDesk Vercel production audit
+
+- Latest production deployment completed successfully; Vite transformed 24 modules and produced the frontend bundle. No production warning/error runtime logs were returned for the queried window.
+- Vercel environment entries for `MONGODB_URI` and `JWT_SECRET` exist but have empty values. The README and production architecture require MongoDB and a JWT secret; configure valid values before treating workspace registration, login, CRM writes, and CSV-backed workspace workflows as production-ready.
+- Pinned the ClientDesk package and lockfile Node engine to `24.x` to match the configured Node 24 runtime and remove the automatic-major-upgrade warning source.
+- Vercel project repository metadata is not linked to GitHub, so the review branch does not auto-deploy. Changes remain isolated from the current live production deployment.
+- Full API integration tests and authenticated workspace-isolation smoke tests remain pending; no production records were modified.
