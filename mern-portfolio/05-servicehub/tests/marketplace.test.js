@@ -24,7 +24,11 @@ async function harness() {
       },
       ...(body ? { body: JSON.stringify(body) } : {}),
     });
-    return { status: response.status, ...(await response.json()) };
+    return {
+      status: response.status,
+      headers: response.headers,
+      ...(await response.json()),
+    };
   }
   async function login(email) {
     const d = await request("/auth/login", "POST", {
@@ -466,5 +470,20 @@ test("file adapter survives restart and concurrent mutations without lost record
     await b.close();
   } finally {
     await fs.rm(dir, { recursive: true, force: true });
+  }
+});
+
+
+test("security headers include a restrictive content security policy", async () => {
+  const h = await harness();
+  try {
+    const response = await h.request("/health");
+    const policy = response.headers.get("content-security-policy") || "";
+    assert.match(policy, /default-src 'self'/);
+    assert.match(policy, /object-src 'none'/);
+    assert.match(policy, /frame-ancestors 'none'/);
+    assert.match(policy, /https:\/\/fonts\.googleapis\.com/);
+  } finally {
+    await h.close();
   }
 });
