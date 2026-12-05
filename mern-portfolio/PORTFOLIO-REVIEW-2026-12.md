@@ -20,3 +20,11 @@ This review applies a small, low-risk security and accessibility hardening pass 
 ## Follow-up recommended
 
 Run all five projects' `npm ci`, `npm test`, and `npm run build` commands; then perform authenticated browser smoke tests at desktop and mobile widths before merging or deploying.
+
+
+## ShopFlow Vercel production audit
+
+- The latest Vercel production build completed successfully and the Vite frontend build passed.
+- The Vercel project has production environment-variable entries for `MONGODB_URI` and `JWT_SECRET`, but both are currently empty (values were not retrieved or exposed). The API bootstrap explicitly requires both; until they are configured, API requests are expected to return a controlled 503 response. Do not deploy this API as production-ready until valid credentials are set in Vercel.
+- The Vercel project is not linked to a Git repository in its project metadata (`repo: null`), so commits to this GitHub branch will not automatically create Vercel previews. Manual deployment or repository linking must be configured by the account owner before preview/production verification.
+- Pinned the ShopFlow package and lockfile Node engine to `24.x` to match the project's configured Node 24 runtime and avoid Vercel's observed major-version auto-upgrade warning.
