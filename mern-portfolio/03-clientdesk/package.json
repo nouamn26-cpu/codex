@@ -5,7 +5,7 @@
   "type": "module",
   "description": "A workspace-isolated MERN agency CRM portfolio project",
   "engines": {
-    "node": ">=22.12.0"
+    "node": "24.x"
   },
   "scripts": {
     "dev": "node server/index.js --dev",
