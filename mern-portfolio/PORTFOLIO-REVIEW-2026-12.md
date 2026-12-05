@@ -55,3 +55,12 @@ Run all five projects' `npm ci`, `npm test`, and `npm run build` commands; then 
 - Pinned SupportPilot package and lockfile Node engine to `24.x` to match the configured runtime and avoid automatic major Node upgrades.
 - Git repository is not linked in the Vercel project metadata; this review branch does not automatically deploy. Current production deployment remains unchanged.
 - Automated ticket/auth integration tests and a browser smoke test remain pending.
+
+
+## ServiceHub Vercel production audit
+
+- Latest production deployment is marked READY. No production warning/error runtime logs were returned for the queried window.
+- Vercel production environment entries for `MONGODB_URI` and `JWT_SECRET` exist but have empty values. The MongoDB-backed tutor, booking, messaging, and moderation workflows cannot be considered production-ready until valid values are supplied.
+- Pinned ServiceHub package and lockfile Node engine to `24.x` to match the configured runtime and prevent automatic major Node upgrades.
+- Git repository is not linked in Vercel project metadata; review branch commits do not automatically deploy. Existing production deployment remains unchanged.
+- Automated marketplace/auth integration tests and browser smoke tests remain pending.
