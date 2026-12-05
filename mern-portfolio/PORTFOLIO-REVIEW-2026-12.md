@@ -64,3 +64,10 @@ Run all five projects' `npm ci`, `npm test`, and `npm run build` commands; then 
 - Pinned ServiceHub package and lockfile Node engine to `24.x` to match the configured runtime and prevent automatic major Node upgrades.
 - Git repository is not linked in Vercel project metadata; review branch commits do not automatically deploy. Existing production deployment remains unchanged.
 - Automated marketplace/auth integration tests and browser smoke tests remain pending.
+
+
+## Continuous integration added
+
+- Added `.github/workflows/portfolio-checks.yml` to run a separate Node 24 job for each of the five apps.
+- Each job runs `npm ci`, `npm test`, and `npm run build` on pushes to this review branch and pull requests targeting `portfolio-live` or `main`.
+- CI result must be reviewed before the pull request is marked ready or merged. Production deployment remains untouched.
