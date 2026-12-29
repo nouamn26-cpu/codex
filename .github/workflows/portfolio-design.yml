@@ -1,0 +1,76 @@
+name: Portfolio app checks
+
+on:
+  push:
+    branches: [redesign/five-portfolio-apps]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify ${{ matrix.app }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app:
+          - 01-shopflow
+          - 02-bookease
+          - 03-clientdesk
+          - 04-supportpilot
+          - 05-servicehub
+
+    defaults:
+      run:
+        working-directory: mern-portfolio/${{ matrix.app }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: mern-portfolio/${{ matrix.app }}/package-lock.json
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Run automated tests
+        run: npm test
+        if: always()
+
+      - name: Build production frontend
+        if: always()
+        run: npm run build
+
+      - name: Check desktop and mobile first render
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ui" playwright-core@1.51.1 --no-audit --no-fund
+          ./node_modules/.bin/vite preview --host 127.0.0.1 --port 4173 &
+          curl -sSf --retry 10 --retry-connrefused http://127.0.0.1:4173/ >/dev/null
+          node --input-type=commonjs <<'NODE'
+          const {chromium}=require(process.env.RUNNER_TEMP+'/ui/node_modules/playwright-core');
+          (async()=>{
+            const browser=await chromium.launch({channel:'chrome'});
+            try {
+              for(const width of [360,390,768,1440]){
+                const page=await browser.newPage({viewport:{width,height:900}});
+                await page.goto('http://127.0.0.1:4173/');
+                await page.locator('h1:visible,h2:visible').first().waitFor({timeout:8000});
+                await page.evaluate(()=>document.fonts.ready);
+                const result=await page.evaluate(()=>({
+                  width:document.documentElement.scrollWidth,
+                  title:document.title,
+                  broken:[...document.images].filter(i=>i.offsetWidth && i.complete && !i.naturalWidth).map(i=>i.src)
+                }));
+                console.log(width,result);
+                if(result.width>width+1 || result.broken.length)process.exitCode=1;
+                await page.close();
+              }
+            } finally {await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          NODE

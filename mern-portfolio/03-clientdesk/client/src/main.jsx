@@ -209,18 +209,11 @@ function Auth({ onLogin }) {
         <Logo />
         <div className="auth-copy">
           <span className="eyebrow light">
-            A LITTLE CLARITY GOES A LONG WAY
+            AGENCY CRM
           </span>
-          <h1>
-            Your clients.
-            <br />
-            Your pipeline.
-            <br />
-            <em>One clear view.</em>
-          </h1>
+          <h1>Every lead.<br />Every client.<br /><em>One pipeline.</em></h1>
           <p>
-            Turn promising conversations into lasting relationships. Your
-            agency’s next chapter starts here.
+            Track deals, assign follow-ups and see which clients need a call today.
           </p>
         </div>
         <img className="auth-photo" src="/images/workspace.webp" alt="An organised workspace for planning client projects" width="1000" height="500" decoding="async" />

@@ -6,30 +6,48 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 p { text-wrap: pretty; }
 img { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; } }
-/* Warm white 60 / oat 30 / rust accent 10. */
-:root { background:#fcfaf5; color:#302e29; --coral:#b65034; --cream:#eee7da; --muted:#6c6b61; --line:#e2ddcf; --focus:#9f4029; }
-.demo-bar { background:#eee7da; }
+
+:root { background:#fafaff; color:#202343; --coral:#4034b8; --cream:#eae8ff; --muted:#6c6b61; --line:#dedcf2; --focus:#9f4029; }
+.demo-bar { background:#eae8ff; }
 .hero { gap:40px; padding-top:48px; padding-bottom:55px; }
 .hero h1 { font-family:Georgia,serif; font-weight:400; letter-spacing:-2px; line-height:1.08; }
-.hero h1 .coral { color:#b65034; }
+.hero h1 .coral { color:#4034b8; }
 .hero-art { padding:0; }
 .orbit,.art-spark,.math-note,.portrait-blob,.art-label { display:none; }
-.mentor-card { width:100%; transform:none; position:relative; inset:auto; border-radius:4px; box-shadow:none; border:1px solid #e2ddcf; background:#eee7da; }
+.mentor-card { width:100%; transform:none; position:relative; inset:auto; border-radius:4px; box-shadow:none; border:1px solid #dedcf2; background:#eae8ff; }
 .mentor-tag { padding:18px 20px; }
-.mentor-portrait { height:360px; overflow:hidden; background:#eee7da; }
+.mentor-portrait { height:360px; overflow:hidden; background:#eae8ff; }
 .learning-photo { width:100%; height:100%; object-fit:cover; display:block; }
-.mentor-info { padding:20px; background:#eee7da; }
+.mentor-info { padding:20px; background:#eae8ff; }
 .floating-note { position:relative; inset:auto; margin:0; border-radius:0 0 4px 4px; background:#f3eee4; box-shadow:none; width:100%; transform:none; }
 .hero-search { border-radius:5px; box-shadow:none; border:1px solid #d8d0c1; }
 .btn { border-radius:4px; min-height:42px; }
-.btn.coral-btn { background:#b65034; color:white; }
+.btn.coral-btn { background:#4034b8; color:white; }
 .brand-symbol { border-radius:5px; }
-.filters { background:#eee7da; border-radius:4px; }
+.filters { background:#eae8ff; border-radius:4px; }
 .tutor-card { border-radius:5px; box-shadow:none; background:#fff; }
-.tutor-card:hover { border-color:#b65034; box-shadow:0 4px 14px #302e290a; }
-.how-section { background:#eee7da; border-radius:4px; }
+.tutor-card:hover { border-color:#4034b8; box-shadow:0 4px 14px #2023430a; }
+.how-section { background:#eae8ff; border-radius:4px; }
 @media(max-width:700px) { .hero { padding-top:30px; gap:28px; } .hero h1 { font-size:47px; } .hero-art { height:auto; min-height:0; width:100%; } .mentor-card { width:100%; } .mentor-portrait { height:290px; } .floating-note { display:flex; } .hero-search { flex-wrap:wrap; } }
 .hero-art { display:block; height:auto; }
 .mentor-card { margin-top:0; }
 .floating-note { margin-top:0; }
 .mentor-card { margin-left:0; }
+
+:root { font-family:"DM Sans",Arial,sans-serif; --focus:#4034b8 }
+/* ServiceHub – tutor directory */
+.hero { align-items:center; gap:5%; padding-block:52px }
+.hero h1 { font:800 clamp(38px,5.1vw,68px)/1.06 Manrope,Arial,sans-serif; letter-spacing:-.065em }
+.hero h1 span,.hero h1 .coral,.hero .eyebrow { color:#4034b8 }
+.hero-copy { min-width:0 }
+.mentor-card { border:0; border-radius:32px; overflow:hidden; background:#e7e4ff }
+.mentor-portrait { height:clamp(280px,29vw,400px) }
+.mentor-tag { background:#dbfa8d; color:#202343 }
+.mentor-info { background:#e7e4ff }
+.hero-art .floating-note { border-radius:18px; margin-top:12px; background:#efeffb }
+.hero-search { padding:8px; border:2px solid #463ac3; border-radius:20px; box-shadow:0 8px 0 #e3dfff }
+.btn,.filters { border-radius:14px }
+.tutor-card { border-radius:22px; border:1px solid #dbd9f2 }
+.tutor-card:hover { box-shadow:0 8px 0 #e3dfff }
+.how-section { border-radius:28px }
+@media(max-width:760px){.hero { flex-direction:column; gap:30px; padding-block:32px } .hero-copy,.hero-art { width:100%; min-height:0 } .hero h1 { font-size:clamp(34px,9.8vw,58px) } .hero-search { flex-wrap:wrap } .mentor-portrait { height:260px } }

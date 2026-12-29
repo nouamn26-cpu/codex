@@ -535,19 +535,11 @@ function App() {
           <section className="hero">
             <div className="hero-copy">
               <div className="hero-badge">
-                <span className="tiny-dot" /> YOUR NEIGHBOURHOOD SELF-CARE
-                STUDIO
+                <span className="tiny-dot" /> HAIR & BEAUTY STUDIO
               </div>
-              <h1>
-                A little time.
-                <br />
-                <em>All for you.</em>
-                <span className="hero-asterisk">✳</span>
-              </h1>
+              <h1>Take time<br /><em>for yourself.</em></h1>
               <p>
-                Good hair. Clear skin. A quieter mind.
-                <br />
-                Find your next feel-good moment, and make it yours.
+                Choose a treatment, pick your stylist and book a time that suits you.
               </p>
               <div className="hero-actions">
                 <button

@@ -510,16 +510,11 @@ function App() {
             <section className="hero page-width">
               <div className="hero-copy">
                 <p className="eyebrow">
-                  <span /> GOOD TOOLS. BETTER DAYS.
+                  <span /> DESK ESSENTIALS
                 </p>
-                <h1>
-                  Make room for
-                  <br />
-                  better <span>work.</span>
-                </h1>
+                <h1>Build your<br />better <span>desk.</span></h1>
                 <p className="hero-description">
-                  Considered essentials for the space
-                  <br className="desktop-break" /> where your best ideas happen.
+                  Explore keyboards, lighting and audio for your workspace.
                 </p>
                 <button className="button dark" onClick={() => browse()}>
                   Explore the collection <Icon name="arrow" size={18} />

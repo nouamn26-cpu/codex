@@ -139,16 +139,11 @@ function Auth({ onLogin }) {
         <Brand />
         <div className="story-content">
           <span className="eyebrow">
-            A LITTLE CLARITY. A LOT LESS BUSYWORK.
+            SUPPORT WORKSPACE
           </span>
-          <h1>
-            Good support.
-            <br />
-            Great conversations.
-          </h1>
+          <h1>One inbox.<br />Faster answers.</h1>
           <p>
-            Bring your knowledge and your people together. Make every customer
-            feel heard.
+            Search your knowledge base, reply to customers and turn unresolved conversations into tickets.
           </p>
           <img className="auth-photo" src="/images/team.webp" alt="People collaborating around a laptop" width="1000" height="500" decoding="async" />
         <div className="story-preview">

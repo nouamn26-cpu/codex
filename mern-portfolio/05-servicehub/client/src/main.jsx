@@ -502,20 +502,11 @@ function App() {
             <section className="hero">
               <div className="hero-copy">
                 <div className="eyebrow">
-                  <span className="tiny-dot" /> A LITTLE GUIDANCE. A BIG
-                  DIFFERENCE.
+                  <span className="tiny-dot" /> ONE-TO-ONE TUTORING
                 </div>
-                <h1>
-                  Your next
-                  <br />
-                  <span>breakthrough</span>
-                  <br />
-                  starts here<span className="coral">.</span>
-                </h1>
+                <h1>Find a tutor<br /><span>who gets</span><br />you<span className="coral">.</span></h1>
                 <p>
-                  Good tutors do more than teach. They help you see
-                  <br className="desktop-break" /> what you are capable of. Find
-                  yours today.
+                  Compare subjects, rates and reviews before you request a session.
                 </p>
                 <form
                   className="hero-search"
