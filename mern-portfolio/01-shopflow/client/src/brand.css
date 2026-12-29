@@ -63,3 +63,7 @@ img { max-width: 100%; }
 }
 
 .hero-art { object-position:50% 50% }
+
+.hero h1 br { display:revert }
+.hero h1 span { font-family:inherit; font-weight:inherit }
+.hero .hero-note { color:#d1d5de }

@@ -512,7 +512,7 @@ function App() {
                 <p className="eyebrow">
                   <span /> DESK ESSENTIALS
                 </p>
-                <h1>Build your<br />better <span>desk.</span></h1>
+                <h1>Build your <br />better <span>desk.</span></h1>
                 <p className="hero-description">
                   Explore keyboards, lighting and audio for your workspace.
                 </p>
