@@ -1,0 +1,1 @@
+Each app uses its own locally stored client/public/images/feature.webp. These five generated editorial illustrations show fictional product, salon, office, support and learning scenes. They do not depict actual staff or customer endorsements. The separate image credits document covers the original stock library.

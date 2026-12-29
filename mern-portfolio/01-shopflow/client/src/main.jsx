@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Icon, ProductArt, HeroArt } from "./art.jsx";
+import { Icon, ProductArt } from "./art.jsx";
 import "./styles.css";
 import "./brand.css";
 
@@ -525,7 +525,7 @@ function App() {
                 </div>
               </div>
               <div className="hero-visual">
-                <HeroArt />
+                <img className="hero-art editorial-photo" src="/images/feature.webp" alt="Graphite mechanical keyboard with an orange key" width="605" height="610" fetchPriority="high" />
                 <div className="hero-tag">
                   <span className="tag-dot" />
                   <span>YOUR NEXT FAVORITE WORKSPACE</span>

@@ -53,4 +53,6 @@ img { max-width: 100%; }
 .sidebar nav button.active { background:#a9f3de; color:#082d37 }
 .sidebar nav button.active svg { color:inherit }
 .knowledge-promo { border-radius:20px }
-@media(max-width:880px){ .auth-inner:before { content:""; display:block; height:120px; background:center / cover url(/images/team.webp); border-radius:20px; margin-bottom:22px } }
+@media(max-width:880px){ .auth-inner:before { content:""; display:block; height:120px; background:center / cover url(/images/feature.webp); border-radius:20px; margin-bottom:22px } }
+
+.story-content .auth-photo { object-position:50% 25% } .auth-inner:before { background-position:50% 24% }

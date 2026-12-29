@@ -216,7 +216,7 @@ function Auth({ onLogin }) {
             Track deals, assign follow-ups and see which clients need a call today.
           </p>
         </div>
-        <img className="auth-photo" src="/images/workspace.webp" alt="An organised workspace for planning client projects" width="1000" height="500" decoding="async" />
+        <img className="auth-photo" src="/images/feature.webp" alt="A sunlit agency meeting room" width="880" height="1320" decoding="async" />
         <div className="story-card">
           <div className="story-card-top">
             <span className="live-dot" />

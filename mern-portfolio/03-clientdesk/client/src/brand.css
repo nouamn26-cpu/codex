@@ -60,4 +60,6 @@ img { max-width: 100%; }
 .panel,.lead-card,.stat-card,.button { border-radius:12px }
 .stat-card { border-top:0; box-shadow:0 3px 12px #17182c0a }
 .stat-card:nth-child(even) { background:#f0efff }
-@media(max-width:760px){.auth-form-wrap { padding:24px 5% } .auth-form-panel { width:100% } .auth-form-wrap:before { content:""; display:block; height:110px; margin-bottom:22px; background:center 55% / cover url(/images/workspace.webp); border-radius:12px }}
+@media(max-width:760px){.auth-form-wrap { padding:24px 5% } .auth-form-panel { width:100% } .auth-form-wrap:before { content:""; display:block; height:110px; margin-bottom:22px; background:center 55% / cover url(/images/feature.webp); border-radius:12px }}
+
+.auth-story .auth-photo { opacity:.78 }

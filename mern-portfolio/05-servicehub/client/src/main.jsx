@@ -559,7 +559,7 @@ function App() {
                     <span className="tiny-dot" /> YOUR NEXT CHAPTER
                   </div>
                   <div className="mentor-portrait">
-                    <img className="learning-photo" src="/images/learning.webp" alt="Students working together around a laptop" width="1200" height="1000" fetchPriority="high" />
+                    <img className="learning-photo" src="/images/feature.webp" alt="Student taking notes during an online lesson" width="609" height="610" fetchPriority="high" />
                   </div>
                   <div className="mentor-info">
                     <div>

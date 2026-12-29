@@ -145,7 +145,7 @@ function Auth({ onLogin }) {
           <p>
             Search your knowledge base, reply to customers and turn unresolved conversations into tickets.
           </p>
-          <img className="auth-photo" src="/images/team.webp" alt="People collaborating around a laptop" width="1000" height="500" decoding="async" />
+          <img className="auth-photo" src="/images/feature.webp" alt="Support specialist wearing a headset" width="613" height="611" decoding="async" />
         <div className="story-preview">
             <div className="preview-header">
               <span className="mini-orb">

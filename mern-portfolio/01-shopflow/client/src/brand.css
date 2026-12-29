@@ -61,3 +61,5 @@ img { max-width: 100%; }
  .hero h1 { font-size:clamp(36px,10vw,60px) }
  .hero-visual { flex:auto; width:100%; min-height:260px; aspect-ratio:1.4 }
 }
+
+.hero-art { object-position:50% 50% }

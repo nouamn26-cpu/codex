@@ -141,8 +141,7 @@ function initialSession() {
   }
 }
 function Illustration() {
-  return <img className="salon-art editorial-photo" src="/images/salon.webp"
-    alt="Arched mirrors and styling stations inside a contemporary salon" width="1400" height="1100" fetchPriority="high" />;
+  return <img className="salon-art editorial-photo" src="/images/feature.webp" alt="Salon scissors, a comb and a cream peony" width="533" height="607" fetchPriority="high" />;
 }
 function Modal({ title, subtitle, onClose, children, wide = false }) {
   const ref = useRef(null);

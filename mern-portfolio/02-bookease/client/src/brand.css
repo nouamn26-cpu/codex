@@ -44,3 +44,5 @@ h1,h2,.staff-monogram,.service-card h3 { font-family:"Bodoni Moda",Georgia,serif
 .bottom-cta { border-radius:0 }
 @media(min-width:951px){ .hero { flex-direction:row-reverse } }
 @media(max-width:760px){ .hero { flex-direction:column; gap:30px; align-items:stretch } .hero-visual { width:100%; align-self:center; flex:auto } .hero h1 { font-size:clamp(38px,10vw,62px) } .btn { padding-inline:15px } }
+
+.salon-art { object-position:50% 45% }
